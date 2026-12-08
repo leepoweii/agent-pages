@@ -1,0 +1,7 @@
+{
+  "name": "show-me",
+  "version": "0.1.0",
+  "description": "把解釋畫成虛擬碼、呼叫樹、Mermaid，講不清楚的寫成一頁 HTML 並給可開的網址（改寫自 HumanLayer 的 show-me，MIT）",
+  "author": { "name": "Powei Lee" },
+  "license": "MIT"
+}

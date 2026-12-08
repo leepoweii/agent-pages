@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Powei 元件目錄</title>
+<link rel="stylesheet" href="powei.css">
+<script src="powei.js" defer></script>
+<style>
+  .g-row { margin: 0 0 var(--s10); }
+  .g-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s2) var(--s3); margin-bottom: var(--s3); }
+  .g-head h2 { margin: 0; }
+  .g-when { color: var(--ink-secondary); font-size: 14px; margin: 0; flex-basis: 100%; }
+  .g-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); }
+  .g-pane { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s5); min-width: 0; }
+  .g-pane > .g-tag { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: var(--s3); }
+  .g-wide { max-width: 1240px; }
+  @media (max-width: 760px) { .g-pair { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap g-wide">
+<p class="eyebrow">show-me 共用樣式 v2</p>
+<h1>Powei 元件目錄<span class="accent">．</span>淺色與深色並排</h1>
+<p class="lede">寫 show-me 頁的 agent 從這裡挑元件。引用 <code>/powei.css</code>（要右上角切換再加 <code>/powei.js</code>），只用變數與 <code>pw-</code> 元件，不寫死顏色。每個元件第一行是「什麼時候用」。</p>
+<div class="rule"></div>
+<div id="rows"></div>
+<p class="foot">Powei design system v2 · Ghost 後台風 · 淺色跟系統、可用 <code>&lt;html data-theme="dark"&gt;</code> 覆寫，任何區塊也能加 <code>data-theme</code>。</p>
+</div>
+
+<script>
+const C = [
+ ['標題組 .eyebrow h1 .accent .lede .rule', '每頁開頭：眉標說是什麼、h1 一句結論、lede 兩三句背景。', `
+<p class="eyebrow">示範 · 週報</p><h1>報名頁上線，<span class="accent">待你驗收</span></h1>
+<p class="lede">三個情境都跑過，影片在下面。只差你確認文案。</p><div class="rule"></div>`],
+ ['卡片 .card／a.card', '把一組相關內容框起來；可點的整塊用 a.card。', `
+<div class="card"><b>報名表</b><p class="muted" style="margin:0">欄位 6 個，驗證都過。</p></div>
+<a class="card" href="#"><b>模型頁目錄 →</b><p class="muted" style="margin:0">點整塊開新頁。</p></a>`],
+ ['標籤 .pill（.g .y .r .n）', '短狀態或分類：粉紅一般、g 通過、y 注意、r 失敗、n 中性。', `
+<span class="pill">新行為</span> <span class="pill g">通過</span> <span class="pill y">待確認</span> <span class="pill r">失敗</span> <span class="pill n">草稿</span>`],
+ ['狀態點 .pw-dot', '表格或清單裡的狀態，比 pill 更安靜。', `
+<span class="pw-dot ok">已上線</span>　<span class="pw-dot warn">審核中</span>　<span class="pw-dot bad">失敗</span>　<span class="pw-dot live">進行中</span>　<span class="pw-dot">未開始</span>`],
+ ['KPI 數字 .pw-stats .pw-stat', '頁首放 2～4 個關鍵數字。', `
+<div class="pw-stats"><div class="pw-stat"><div class="label">報名人數</div><div class="value">1,284</div><div class="delta up">＋12％ 週增</div></div>
+<div class="pw-stat"><div class="label">取消率</div><div class="value">3.1％</div><div class="delta down">＋0.4 點</div></div></div>`],
+ ['表格 .pw-table', '多筆同類資料；外面包 .pw-table-wrap 讓手機能橫捲，數字欄加 .num。', `
+<div class="pw-table-wrap"><table class="pw-table"><thead><tr><th>場次</th><th>狀態</th><th class="num">報名</th></tr></thead>
+<tbody><tr><td>城市導覽</td><td><span class="pw-dot ok">開放</span></td><td class="num">42</td></tr>
+<tr><td>戰地講座</td><td><span class="pw-dot warn">快額滿</span></td><td class="num">118</td></tr>
+<tr><td>夜市散步</td><td><span class="pw-dot">草稿</span></td><td class="num">0</td></tr></tbody></table></div>`],
+ ['提示框 .pw-note（預設資訊、.ok、.warn、.bad）', '一段需要被注意的話：背景說明、通過、風險、壞掉。', `
+<div class="pw-note">資訊：模型頁的資料都是假的。</div><div class="pw-note ok">成功：三個情境都通過。</div>
+<div class="pw-note warn">警告：深色模式下舊頁的寫死顏色會變怪。</div><div class="pw-note bad">失敗：送出後程序沒有結束。</div>`],
+ ['按鈕 .pw-btn（.primary .secondary）', '一頁最多一個 primary（粉紅）；其他用預設或 secondary。', `
+<button class="pw-btn primary">送出</button> <button class="pw-btn">複製答案</button> <button class="pw-btn secondary">取消</button> <button class="pw-btn" disabled>已送出</button>`],
+ ['分段切換 .pw-seg', '同一區塊切看法（正常／載入中／空的／錯誤）；選中的加 aria-pressed="true"。', `
+<div class="pw-seg"><button aria-pressed="true">正常</button><button>載入中</button><button>空的</button><button>錯誤</button></div>`],
+ ['步驟清單 .pw-steps', '有順序的流程或進度；做完的 li 加 .done、正在做的加 .now。', `
+<ol class="pw-steps"><li class="done"><b>寫題目</b><br><span class="muted">questions.json</span></li><li class="now"><b>起伺服器</b><br><span class="muted">背景執行</span></li><li><b>讀答案</b></li></ol>`],
+ ['程式碼 code／pre', '行內名稱用 code；指令或輸出用 pre。', `
+<p>跑 <code>serve.py</code>：</p><pre>uv run serve.py questions.json --out answers/
+問題頁：http://127.0.0.1:41234/</pre>`],
+ ['圖片框 .pw-figure', '截圖或影片加說明；自動細框與圓角。', `
+<figure class="pw-figure"><div style="aspect-ratio:16/7;border-radius:var(--radius-sm);background:linear-gradient(135deg,var(--pink-wash),var(--bg-soft));border:1px solid var(--line)"></div><figcaption>圖 1：報名頁（手機寬度）</figcaption></figure>`],
+ ['問題（.pw-q .pw-choices）', '問題頁：建議做法預選，改過的題加 .changed 變橘色。', `
+<div class="pw-q"><p style="margin-bottom:8px"><b>1.</b> 使用中的圖片能刪嗎</p><div class="pw-choices"><label><input type="radio" name="q1" checked>不能直接刪（建議）</label><label><input type="radio" name="q1">可以刪</label></div></div>
+<div class="pw-q changed"><p style="margin-bottom:8px"><b>2.</b> 圖片焦點</p><div class="pw-choices"><label><input type="radio" name="q2">設一次（建議）</label><label><input type="radio" name="q2" checked>每次各自設</label></div></div>`],
+ ['表單 .pw-field .pw-input .pw-check', '文字欄、下拉、勾選；欄位名放 span 在上面。', `
+<label class="pw-field"><span>補充</span><textarea class="pw-input" placeholder="可留空"></textarea></label>
+<label class="pw-field"><span>場次</span><select class="pw-input"><option>城市導覽</option></select></label>
+<label class="pw-check"><input type="checkbox" checked>寄確認信給報名者</label>`],
+ ['頁尾 .foot .muted', '產生時間、來源、版本等次要資訊。', `
+<p class="muted">次要說明文字用 .muted。</p><p class="foot">2026-11-22 · dev · 自動產生</p>`],
+];
+const rows = document.getElementById('rows');
+C.forEach(([name, when, html], i) => {
+  const r = document.createElement('section'); r.className = 'g-row';
+  // radio 的 name 兩邊要分開，否則淺色那邊選了會改到深色那邊。
+  const pane = (t) => `<div class="g-pane" data-theme="${t}"><div class="g-tag">${t === 'light' ? '淺色' : '深色'}</div>${html.replace(/name="(\w+)"/g, `name="$1-${t}"`)}</div>`;
+  r.innerHTML = `<div class="g-head"><h2></h2><p class="g-when"></p></div><div class="g-pair">${pane('light')}${pane('dark')}</div>`;
+  r.querySelector('h2').textContent = name; r.querySelector('.g-when').textContent = when;
+  rows.append(r);
+});
+</script>
+</body>
+</html>

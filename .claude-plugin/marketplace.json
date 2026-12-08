@@ -1,0 +1,10 @@
+{
+  "name": "agent-pages",
+  "owner": { "name": "Powei Lee" },
+  "metadata": { "description": "讓 agent 把問題、結果、草稿都變成網頁：ask-page、show-me、draft-desk" },
+  "plugins": [
+    { "name": "ask-page", "source": "./plugins/ask-page", "description": "問題頁：一次問 3 題以上，手機選完送出，agent 直接讀答案" },
+    { "name": "show-me", "source": "./plugins/show-me", "description": "把解釋畫出來；HTML 頁面發布成可開的網址" },
+    { "name": "draft-desk", "source": "./plugins/draft-desk", "description": "草稿桌：瀏覽器直接改 Markdown 草稿、留註解" }
+  ]
+}

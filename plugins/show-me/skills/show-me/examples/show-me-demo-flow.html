@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-Hant" data-theme="auto"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>問題頁的一次來回</title><link rel="stylesheet" href="/powei.css"><script src="/powei.js" defer></script>
+<style>.two{display:grid;grid-template-columns:1fr 1fr;gap:var(--s6)}@media (max-width:760px){.two{grid-template-columns:1fr}}</style></head><body><div class="wrap">
+<p class="eyebrow">show-me 示範頁</p>
+<h1>問題頁的一次來回<span class="accent">．</span>不用複製貼上</h1>
+<p class="lede">agent 寫題目、你在手機上選，程序寫好答案檔就自己結束，agent 收到通知直接讀。</p>
+<div class="two">
+<ol class="pw-steps">
+ <li class="done"><b>agent 寫題目 JSON</b><br><span class="muted">建議做法放第一個，頁面預選</span></li>
+ <li class="done"><b>背景起問題頁</b><br><span class="muted">印出網址，只收 tailnet 與本機</span></li>
+ <li class="now"><b>你在手機點選、送出</b><br><span class="muted">每題可補充，選「其他」要寫原因</span></li>
+ <li><b>agent 讀 answers.txt</b><br><span class="muted">改過的題排最前面</span></li>
+</ol>
+<div>
+<div class="pw-table-wrap"><table class="pw-table"><thead><tr><th>退出碼</th><th>意思</th><th>agent 要做</th></tr></thead>
+<tbody><tr><td>0</td><td>已送出</td><td>讀答案檔，照做</td></tr><tr><td>2</td><td>逾時</td><td>再起一次或改在對話問</td></tr></tbody></table></div>
+<div class="pw-note">1～2 題就直接在對話問，不用開頁面。</div>
+</div></div>
+<p class="foot">示範內容，非真實專案。</p>
+</div></body></html>

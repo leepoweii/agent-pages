@@ -1,0 +1,7 @@
+{
+  "name": "ask-page",
+  "version": "0.1.0",
+  "description": "一次要使用者做 3 題以上的決定時，起一個問題頁，手機選完按送出，agent 直接讀答案檔",
+  "author": { "name": "Powei Lee" },
+  "license": "MIT"
+}

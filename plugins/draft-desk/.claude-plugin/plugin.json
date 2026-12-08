@@ -1,0 +1,7 @@
+{
+  "name": "draft-desk",
+  "version": "0.1.0",
+  "description": "文件草稿寫成 Markdown，使用者在瀏覽器直接改字、留 @comment 註解，agent 用 git diff 看改了什麼",
+  "author": { "name": "Powei Lee" },
+  "license": "MIT"
+}
